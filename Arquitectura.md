@@ -1,7 +1,26 @@
-| Tipo | Qué prueba | Herramienta |
-| :--- | :--- | :--- |
-| **Unitaria** | Lógica aislada | JUnit + Mockito |
-| **Integración** | Registry + BD | JUnit + H2 |
-| **Integración real** | Registry + PostgreSQL | Testcontainers |
-| **Sistema** | Aplicación completa vía HTTP | Spring Boot + TestRestTemplate |
-| **Contrato** | Acuerdo consumidor/proveedor | Pact |
+PASO 18 — Arquitectura
+
+### Flujo de Solicitud (Inbound)
+HTTP
+ ↓
+delivery
+ ↓
+application
+ ↓
+domain
+
+### Flujo de Persistencia (Outbound)
+application
+ ↓
+port
+ ↓
+infrastructure
+ ↓
+database
+
+### Componentes y Responsabilidades
+* **delivery:** recibe HTTP.
+* **application:** reglas/caso de uso.
+* **domain:** modelos.
+* **infrastructure:** persistencia.
+* **port:** desacoplamiento.
